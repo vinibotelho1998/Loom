@@ -17,7 +17,10 @@ def marca_da_instalacao() -> str:
     O Loom rodando do codigo e o instalado nao podem se confundir: nem no canal entre
     instancias, nem na marca de que a tela esta aberta.
     """
-    return hashlib.sha1(str(PASTA_DA_TELA).lower().encode("utf-8")).hexdigest()[:10]
+    # Atualizações versionadas continuam chamando a janela da mesma instalação.
+    origem = os.environ.get("LOOM_INSTALACAO_ORIGINAL", "") if getattr(sys, "frozen", False) else ""
+    pasta = Path(origem) / "_internal" / "ui" if os.path.isabs(origem) else PASTA_DA_TELA
+    return hashlib.sha1(str(pasta).lower().encode("utf-8")).hexdigest()[:10]
 
 
 def completar_path(ambiente=os.environ) -> None:

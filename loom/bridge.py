@@ -175,6 +175,7 @@ class Bridge(QObject):
     a cada poucos milissegundos.
     """
 
+    vigiliaPedido = Signal(str)
     output = Signal(str, str)
     exited = Signal(str, int)
     mexeram = Signal()
@@ -206,6 +207,14 @@ class Bridge(QObject):
         super().__init__(parent)
         # com o nucleo, os shells moram em outro processo e sobrevivem a esta tela
         self._nucleo = nucleo
+        self._vigilia = None
+        if sys.platform.startswith("linux") and os.environ.get("LOOM_VIGILIA") == "1":
+            from .vigilia import ControleDaJanela
+            try:
+                self._vigilia = ControleDaJanela(self)
+                self._vigilia.pedido.connect(self.vigiliaPedido)
+            except OSError:
+                log.warning("O canal opcional do Vigília está indisponível.")
         self._perguntando: set[str] = set()
         self._identidadeRespondida.connect(self._guardar_identidade)
         self._provando_sudo = False
@@ -278,6 +287,11 @@ class Bridge(QObject):
         self._relogio_do_historico.start()
 
     # -- catalogo -------------------------------------------------------
+
+    @Slot(str, str)
+    def responderVigilia(self, chave, resposta):
+        if self._vigilia is not None:
+            self._vigilia.responder(chave, resposta)
 
     @Slot(result=str)
     def listShells(self) -> str:

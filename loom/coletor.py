@@ -164,6 +164,10 @@ def guardar(perfil: str, dados: dict) -> None:
     custo = (dados.get("cost") or {}).get("total_cost_usd")
     if custo is not None:
         resumo["custo"] = round(custo, 2)
+    # A status line oficial informa o nivel efetivo da conversa, quando suportado.
+    nivel = (dados.get("effort") or {}).get("level")
+    if nivel in ("low", "medium", "high", "xhigh", "max"):
+        resumo["effort"] = nivel
     modelo = (dados.get("model") or {}).get("display_name")
     if modelo:
         resumo["modelo"] = modelo

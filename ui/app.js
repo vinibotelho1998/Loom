@@ -4777,6 +4777,7 @@ function mostrarSobre(json) {
 
 new QWebChannel(qt.webChannelTransport, (channel) => {
   bridge = channel.objects.bridge;
+  vincularVigilia(bridge, ordem);
 
   bridge.output.connect((id, data) => {
     const aba = porSessao.get(id);
