@@ -57,7 +57,7 @@ function vincularVigilia(ponte, abas) {
       ocupadas.delete(a.sessionId);
     }
   }
-  ponte.vigiliaPedido.connect(async bruto => {
+  ponte.vigiliaPedido.connect(async function receberPedido(bruto) {
     const pedido = JSON.parse(bruto);
     let resposta;
     try { resposta = await atender(pedido); }
