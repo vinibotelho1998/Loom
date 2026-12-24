@@ -1,99 +1,62 @@
 # Loom
 
-Gerenciador de terminal para Linux e Windows, no espírito do Warp, feito para quem
-roda vários agentes de linha de comando ao mesmo tempo. Cada aba é um terminal de
-verdade, com cor, redimensionamento e Ctrl+C, e cada sessão de agente aparece
-numa barra lateral que mostra o estado dela sem você precisar entrar na aba.
+Terminais, contas e agentes de código no mesmo lugar. Versão 2.0.0, feita em Rust, para Linux e Windows.
 
-[![Build](https://github.com/vinibotelho1998/Loom/actions/workflows/release.yml/badge.svg)](https://github.com/vinibotelho1998/Loom/actions/workflows/release.yml)
-![Python](https://img.shields.io/badge/python-3.14-blue)
-![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20x64-0078D6)
-![UI](https://img.shields.io/badge/UI-PySide6%20%2B%20xterm.js-41CD52)
-![License](https://img.shields.io/badge/license-MIT-green)
+- Vários terminais lado a lado na mesma janela.
+- Contas e conversas dos agentes de código, com o uso de cada um.
+- Avisa quando um agente termina ou espera por você.
 
-## O que ele faz
+## Instalar no Linux
 
-**Várias contas logadas ao mesmo tempo.** Cada perfil aponta `CLAUDE_CONFIG_DIR`
-para uma pasta própria, então histórico, settings, plugins e MCP de cada conta
-ficam separados e nenhuma precisa deslogar para a outra entrar. Abrir uma aba já
-na conta escolhida é um clique, e a cor do perfil fica na borda da aba.
+Precisa do Rust estável, de um compilador C, do `pkg-config` e da biblioteca de desenvolvimento do D-Bus.
 
-**Painel de sessões.** Um terminal comum trata aba como aba. Aqui, aba que roda
-um agente é sessão acompanhada: a barra lateral mostra se ela está pensando,
-esperando você ou parada, qual foi a última ferramenta chamada e em que arquivo,
-quanto de contexto já foi usado e há quanto tempo está assim. Quem está
-esperando resposta sobe para o topo, porque é a única que trava o seu tempo.
-
-**Consumo medido, não estimado.** O medidor lê os transcripts em disco, deduplica
-por id de mensagem, converte o horário de UTC para o fuso local e agrega por dia,
-semana, modelo e perfil. Leitura incremental: guarda o deslocamento de cada
-arquivo e nunca relê o que já contou.
-
-**Monitor da máquina.** No Linux, a barra de cima mostra CPU, memória, placa de
-vídeo, memória de vídeo e temperaturas, lidos direto do kernel, sem programa externo.
-
-**Terminal de verdade.** xterm.js na tela, o PTY do kernel no Linux, pywinpty no
-ConPTY do Windows, e a tela fala com os shells pelo canal interno do Qt, sem porta
-de rede nenhuma.
-
-## Instalação
-
-**Windows:** baixe o **Loom-Setup.exe** da [última release](https://github.com/vinibotelho1998/Loom/releases/latest)
-e execute. Não precisa de Python nem do repositório.
-
-**Linux:** baixe o **Loom-Linux-x64.tar.gz** da mesma release, extraia onde o app vai
-morar e coloque no menu do sistema. Não precisa de Python. Testado no KDE Plasma em Wayland.
-
-```
-tar -xzf Loom-Linux-x64.tar.gz
-Loom/instalar-linux.sh
+```bash
+cargo fetch --locked
+ferramentas/instalar.sh loom
 ```
 
-## Rodar a partir do código-fonte
+Instala só para o seu usuário, com atalho no menu e na área de trabalho. Para tirar: `ferramentas/instalar.sh loom --tirar`.
+Opcionais, cada um liga uma parte do programa: `git`.
 
-Precisa de Python 3.14.
+## Instalar no Windows
 
+O pacote é montado no Linux, com o MinGW e o alvo `x86_64-pc-windows-gnu` do Rust.
+
+```bash
+cargo fetch --locked
+ferramentas/pacote-windows.sh loom
 ```
-python -m venv .venv
-.venv/bin/pip install -r requirements.txt       no Windows, .venv\Scripts\pip
-.venv/bin/python run.py                         no Windows, .venv\Scripts\python
+
+Copie a pasta `pacotes/Loom para Windows` para o computador e abra o `Instalar.cmd`. Essa versão foi provada no Wine.
+
+## Linha de comando
+
+```text
+Uso: loom [PASTA]
+
+  PASTA        abre um terminal nela
+  --version    mostra a versão
+  --help       mostra esta ajuda
 ```
 
 ## Testes
 
+```bash
+ferramentas/testar.sh loom
 ```
-.venv\Scripts\python testes\rodar.py           bateria completa
-.venv\Scripts\python testes\rodar.py rapido    pula o que abre processo
-```
 
-Os testes de dados rodam cada um numa pasta temporária própria. Os de colar,
-seleção e arrastar sobem a janela, que lê a configuração real e abre a aba
-padrão com um shell, e o do terminal sobe um shell direto: por isso os quatro
-ficam fora do `rapido`.
+## Pastas
 
-## Gerar o instalador
+- `base`: cores, letras, ícones, peças e parte de sistema comuns aos apps.
+- `loom`: o programa.
+- `ferramentas`: instalar, testar e montar os pacotes.
+- `legado`: a versão anterior inteira, com o leia-me dela.
 
-No Windows, `BUILD.bat` gera `dist\Loom-Setup.exe`, e o CI gera um a cada push na
-`main`. No Linux, `packaging/build.sh` gera a pasta `dist/Loom`, e
-`packaging/instalar-linux.sh` coloca ela no menu do sistema. O CI também publica o
-pacote de Linux na mesma release.
+## Versão anterior
 
-## Onde ficam os dados
-
-`~/.loom/perfis/<apelido>`, uma pasta por conta. O app nunca lê, copia ou move o
-conteúdo do arquivo de credencial de um perfil: ele só aponta a variável de
-ambiente para a pasta certa, e o primeiro login de cada perfil é feito pelo
-próprio agente dentro da aba, do jeito normal.
-
-## Desenho
-
-O documento de projeto é o [PLANO.md](PLANO.md). Decisão que não estiver lá não
-vale.
+O código de antes continua em `legado/`. No computador, esta versão guarda os dados em lugar próprio.
+Os instaladores publicados em Releases ainda são da versão anterior.
 
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
-
-O Loom inclui xterm.js, qwebchannel.js e as fontes Hack e JetBrains Mono, cada um
-sob a própria licença. O [NOTICE.md](NOTICE.md) lista todos, e o qwebchannel.js em
-particular não é MIT: ele vem do Qt, sob LGPL v3.
+MIT, no arquivo `LICENSE`. As letras Geist têm a licença OFL, ao lado delas em `base/recursos/fontes`.

@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Os arquivos de teste precisam chegar byte a byte.
+* -text
+legado/** linguist-vendored

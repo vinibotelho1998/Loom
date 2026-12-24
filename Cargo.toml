@@ -1,0 +1,36 @@
+[workspace]
+resolver = "3"
+members = ["base", "loom"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+base = { path = "base" }
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "wayland", "x11", "glow", "clipboard", "system_fonts"] }
+egui = { version = "0.38.1", default-features = false }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
+libc = "0.2"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 8
+strip = true
+
+[profile.dev]
+debug = 0
+opt-level = 1
+
+# O pintor das fotos de teste é pesado.
+[profile.dev.package.base]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 2

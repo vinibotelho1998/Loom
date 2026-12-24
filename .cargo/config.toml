@@ -1,0 +1,11 @@
+# O PC é de uso diário: a compilação não toma todos os núcleos, e tudo o que o cargo roda tem teto de memória.
+[build]
+jobs = 6
+
+[target.x86_64-unknown-linux-gnu]
+runner = "ferramentas/leve.sh"
+
+# No Windows, a biblioteca do C++ vai dentro do programa, que ninguém tem a DLL dela instalada:
+# aqui ela sai da lista, e o `build.rs` de cada programa que precisa a põe de volta, inteira.
+[env]
+CXXSTDLIB_x86_64_pc_windows_gnu = ""

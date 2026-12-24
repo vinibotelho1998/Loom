@@ -1,3 +1,9 @@
+/target/
+/pacotes/
+__pycache__/
+*.pyc
+
+# Da versão anterior
 # ambiente local, tem caminho absoluto dentro e nao serve em outra maquina
 .venv/
 

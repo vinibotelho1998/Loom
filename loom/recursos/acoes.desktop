@@ -1,0 +1,9 @@
+Actions=novo;uso;
+
+[Desktop Action novo]
+Name=Novo terminal
+Exec=@EXE@ novo
+
+[Desktop Action uso]
+Name=Uso e limites
+Exec=@EXE@ uso

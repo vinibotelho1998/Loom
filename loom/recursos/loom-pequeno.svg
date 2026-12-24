@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fundo" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#8b6cf0"/><stop offset="0.55" stop-color="#6440cf"/><stop offset="1" stop-color="#41259c"/></linearGradient>
+<linearGradient id="borda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.42"/><stop offset="0.4" stop-color="#fff" stop-opacity="0.04"/><stop offset="1" stop-color="#000" stop-opacity="0.2"/></linearGradient>
+<linearGradient id="lado" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1470" stop-opacity="0.28"/></linearGradient>
+<linearGradient id="alto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1470" stop-opacity="0.26"/></linearGradient>
+<filter id="cai" x="-20%" y="-60%" width="140%" height="220%"><feDropShadow dx="0" dy="8" stdDeviation="7.2" flood-color="#1c0b54" flood-opacity="0.5"/></filter>
+<clipPath id="faixa0"><rect x="0" y="130" width="512" height="92"/></clipPath><clipPath id="faixa1"><rect x="0" y="290" width="512" height="92"/></clipPath></defs>
+<rect x="24" y="24" width="464" height="464" rx="112" fill="url(#fundo)"/>
+<rect x="26" y="26" width="460" height="460" rx="110" fill="none" stroke="url(#borda)" stroke-width="4"/>
+<rect x="130" y="78" width="92" height="356" rx="46" fill="#efe9ff"/><rect x="130" y="78" width="92" height="356" rx="46" fill="url(#lado)"/><rect x="290" y="78" width="92" height="356" rx="46" fill="#efe9ff"/><rect x="290" y="78" width="92" height="356" rx="46" fill="url(#lado)"/><g filter="url(#cai)"><rect x="78" y="130" width="356" height="92" rx="46" fill="#ffb35c"/><rect x="78" y="130" width="356" height="92" rx="46" fill="url(#alto)"/></g><g filter="url(#cai)"><rect x="78" y="290" width="356" height="92" rx="46" fill="#c4b0ff"/><rect x="78" y="290" width="356" height="92" rx="46" fill="url(#alto)"/></g><g clip-path="url(#faixa0)"><g filter="url(#cai)"><rect x="130" y="120" width="92" height="112" fill="#efe9ff"/><rect x="130" y="120" width="92" height="112" fill="url(#lado)"/></g></g><g clip-path="url(#faixa1)"><g filter="url(#cai)"><rect x="290" y="280" width="92" height="112" fill="#efe9ff"/><rect x="290" y="280" width="92" height="112" fill="url(#lado)"/></g></g>
+</svg>
